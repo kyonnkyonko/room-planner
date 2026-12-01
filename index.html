@@ -49,6 +49,8 @@ button:disabled{opacity:.6;cursor:wait}
     try { pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(d.iv) }, key, b64(d.ct)); }
     catch (e) { throw new Error('badpw'); }
     try { if (remember) localStorage.setItem(KEY, pw); } catch (e) {}
+    /* the planner reads the password to open the shared 配置組合 (layouts.json is encrypted the same way) */
+    window.__sitePw = pw; try { sessionStorage.setItem(KEY, pw); } catch (e) {}
     var html = new TextDecoder().decode(pt);
     document.open(); document.write(html); document.close();
   }
